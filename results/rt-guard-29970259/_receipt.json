@@ -1,0 +1,18 @@
+{
+  "id": "rt-guard-29970259",
+  "status": "failed",
+  "started_at": "2026-12-26T02:41:03+00:00",
+  "finished_at": "2026-12-26T02:41:03+00:00",
+  "duration_sec": 0.0,
+  "runner": "github-actions",
+  "runner_os": "posix",
+  "payload": {
+    "type": "analyze",
+    "keys": [
+      "topic",
+      "reason"
+    ]
+  },
+  "files": [],
+  "stdout_tail": "unknown job type: analyze"
+}
