@@ -1,0 +1,11 @@
+{
+  "id": "v27-avatar-05-193052",
+  "type": "fetch",
+  "payload": {
+    "urls": [
+      "https://api.openalex.org/institutions?sort=cited_by_count:desc&per-page=25&page=2"
+    ]
+  },
+  "created_at": "2026-12-27T11:30:53+00:00",
+  "created_by": "local-submit"
+}
