@@ -1,0 +1,30 @@
+{
+  "id": "v30-flood-019-202243",
+  "status": "ok",
+  "started_at": "2026-12-27T12:23:51+00:00",
+  "finished_at": "2026-12-27T12:23:52+00:00",
+  "duration_sec": 0.4,
+  "runner": "github-actions",
+  "runner_os": "posix",
+  "payload": {
+    "type": "fetch",
+    "keys": [
+      "urls"
+    ]
+  },
+  "files": [
+    {
+      "path": "fetch_000.txt",
+      "bytes": 426490
+    },
+    {
+      "path": "index.json",
+      "bytes": 208
+    }
+  ],
+  "stdout_tail": "fetched 1 urls, ok=1",
+  "fetch_summary": {
+    "total": 1,
+    "ok": 1
+  }
+}
