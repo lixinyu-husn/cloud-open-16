@@ -1,0 +1,30 @@
+{
+  "id": "v29-leap-avatar-18-200628",
+  "status": "ok",
+  "started_at": "2026-12-27T12:07:13+00:00",
+  "finished_at": "2026-12-27T12:07:13+00:00",
+  "duration_sec": 0.38,
+  "runner": "github-actions",
+  "runner_os": "posix",
+  "payload": {
+    "type": "fetch",
+    "keys": [
+      "urls"
+    ]
+  },
+  "files": [
+    {
+      "path": "fetch_000.txt",
+      "bytes": 52717
+    },
+    {
+      "path": "index.json",
+      "bytes": 216
+    }
+  ],
+  "stdout_tail": "fetched 1 urls, ok=1",
+  "fetch_summary": {
+    "total": 1,
+    "ok": 1
+  }
+}
