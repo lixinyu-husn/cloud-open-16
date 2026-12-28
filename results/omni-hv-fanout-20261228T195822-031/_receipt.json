@@ -1,0 +1,27 @@
+{
+  "id": "omni-hv-fanout-20261228T195822-031",
+  "status": "ok",
+  "started_at": "2026-12-28T12:00:39+00:00",
+  "finished_at": "2026-12-28T12:00:48+00:00",
+  "duration_sec": 8.2,
+  "runner": "github-actions",
+  "runner_os": "posix",
+  "payload": {
+    "type": "python",
+    "keys": [
+      "code"
+    ]
+  },
+  "files": [
+    {
+      "path": "VIDEO_SHARD.json",
+      "bytes": 173
+    },
+    {
+      "path": "job.py",
+      "bytes": 605
+    }
+  ],
+  "stdout_tail": "\n[stderr]\n/home/runner/work/cloud-open-16/cloud-open-16/results/omni-hv-fanout-20261228T195822-031/job.py:11: DeprecationWarning: datetime.datetime.utcnow() is deprecated and scheduled for removal in a future version. Use timezone-aware objects to represent datetimes in UTC: datetime.datetime.now(datetime.UTC).\n  \"shard_sec\": 1.0, \"at\": datetime.datetime.utcnow().isoformat(),\n",
+  "exit_code": 0
+}

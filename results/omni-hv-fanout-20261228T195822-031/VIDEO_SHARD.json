@@ -1,0 +1,8 @@
+{
+  "lane": 31,
+  "workers": 64,
+  "shard_sec": 1.0,
+  "at": "2026-12-28T12:00:48.133824",
+  "status": "video_ai_shard_ready",
+  "virtual_ai_budget": 100000000000000000000
+}
