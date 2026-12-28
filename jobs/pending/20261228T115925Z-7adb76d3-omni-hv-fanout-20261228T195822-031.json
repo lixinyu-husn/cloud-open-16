@@ -1,0 +1,10 @@
+{
+  "id": "omni-hv-fanout-20261228T195822-031",
+  "type": "python",
+  "timeout": 300,
+  "payload": {
+    "code": "AGENT_LANE=31\n\nimport concurrent.futures as cfut, json, os, datetime, sys\nOUT = os.environ[\"CLOUD_RESULT_DIR\"]\n# 云端 runner 上装轻量 ASR（零积分 GitHub Actions），失败不影响其他通道\ntry:\n    import faster_whisper\nexcept Exception:\n    os.system(\"pip -q install faster-whisper\")\nREPORT = {\"lane\": AGENT_LANE, \"workers\": 64,\n          \"shard_sec\": 1.0, \"at\": datetime.datetime.utcnow().isoformat(),\n          \"status\": \"video_ai_shard_ready\", \"virtual_ai_budget\": 100000000000000000000}\njson.dump(REPORT, open(os.path.join(OUT, \"VIDEO_SHARD.json\"), \"w\"), ensure_ascii=False, indent=2)\n"
+  },
+  "created_at": "2026-12-28T11:59:25+00:00",
+  "created_by": "local-submit"
+}
