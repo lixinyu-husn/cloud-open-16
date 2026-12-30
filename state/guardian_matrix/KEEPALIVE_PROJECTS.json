@@ -1,0 +1,310 @@
+{
+ "version": "2.1",
+ "at": "2026-12-29T16:13:23+00:00",
+ "rule": "所有保活项目与所有自动24h任务每个监管者数>=60；每3个成永生保活三角；20篮子隔离+跨三角互修；今后新自动任务自动纳管",
+ "min_guardians": 60,
+ "triangles": 20,
+ "guardians_per_triangle": 3,
+ "auto_24h_coverage": "ALL active scheduled workflows + dynamic discovery every run",
+ "projects": [
+  {
+   "id": "CLOUD:always-on-a",
+   "name": "AI 24x7 Cloud Loop A",
+   "kind": "cloud_workflow",
+   "repo": "lixinyu-husn/ai-24x7-cloud-loop",
+   "workflow": "always-on-a.yml",
+   "max_age_sec": 7200,
+   "last_run_conclusion": "success",
+   "last_run_at": "2026-12-29T15:26:24Z"
+  },
+  {
+   "id": "CLOUD:always-on-b",
+   "name": "AI 24x7 Cloud Loop B",
+   "kind": "cloud_workflow",
+   "repo": "lixinyu-husn/ai-24x7-cloud-loop",
+   "workflow": "always-on-b.yml",
+   "max_age_sec": 7200,
+   "last_run_conclusion": "success",
+   "last_run_at": "2026-12-29T15:58:01Z"
+  },
+  {
+   "id": "CLOUD:always-on-c",
+   "name": "AI 24x7 Cloud Loop C (hourly watchdog)",
+   "kind": "cloud_workflow",
+   "repo": "lixinyu-husn/ai-24x7-cloud-loop",
+   "workflow": "always-on-c.yml",
+   "max_age_sec": 7200,
+   "last_run_conclusion": "success",
+   "last_run_at": "2026-12-29T15:57:40Z"
+  },
+  {
+   "id": "CLOUD:always-on-heal",
+   "name": "AI 24x7 Immortal Cloud Healer (15m)",
+   "kind": "cloud_workflow",
+   "repo": "lixinyu-husn/ai-24x7-cloud-loop",
+   "workflow": "always-on-heal.yml",
+   "max_age_sec": 7200,
+   "last_run_conclusion": "success",
+   "last_run_at": "2026-12-29T15:57:15Z"
+  },
+  {
+   "id": "CLOUD:endless-paint",
+   "name": "AI 24x7 Endless Paint & Cross-Session Heal (10m)",
+   "kind": "cloud_workflow",
+   "repo": "lixinyu-husn/ai-24x7-cloud-loop",
+   "workflow": "endless-paint.yml",
+   "max_age_sec": 7200,
+   "last_run_conclusion": "success",
+   "last_run_at": "2026-12-29T15:57:14Z"
+  },
+  {
+   "id": "CLOUD:immortality-umbrella",
+   "name": "AI 24x7 Immortality Umbrella (5m)",
+   "kind": "cloud_workflow",
+   "repo": "lixinyu-husn/ai-24x7-cloud-loop",
+   "workflow": "immortality-umbrella.yml",
+   "max_age_sec": 7200,
+   "last_run_conclusion": "failure",
+   "last_run_at": "2026-12-29T15:57:44Z"
+  },
+  {
+   "id": "CLOUD:omni-ask-evolve",
+   "name": "Omni Ask-Evolve 1e8",
+   "kind": "cloud_workflow",
+   "repo": "lixinyu-husn/ai-24x7-cloud-loop",
+   "workflow": "omni-ask-evolve.yml",
+   "max_age_sec": 7200,
+   "last_run_conclusion": "success",
+   "last_run_at": "2026-12-29T15:27:34Z"
+  },
+  {
+   "id": "CLOUD:omni-blindspot-conquest-v47",
+   "name": "omni-blindspot-conquest-v47",
+   "kind": "cloud_workflow",
+   "repo": "lixinyu-husn/ai-24x7-cloud-loop",
+   "workflow": "omni-blindspot-conquest-v47.yml",
+   "max_age_sec": 7200,
+   "last_run_conclusion": "failure",
+   "last_run_at": "2026-12-29T15:57:46Z"
+  },
+  {
+   "id": "CLOUD:omni-cloud-compute-hunter",
+   "name": "AI 24x7 Omni Cloud Compute Hunter 100B (15m)",
+   "kind": "cloud_workflow",
+   "repo": "lixinyu-husn/ai-24x7-cloud-loop",
+   "workflow": "omni-cloud-compute-hunter.yml",
+   "max_age_sec": 7200,
+   "last_run_conclusion": "success",
+   "last_run_at": "2026-12-29T15:57:44Z"
+  },
+  {
+   "id": "CLOUD:omni-deep-armor-swarm-100",
+   "name": "AI 24x7 Omni Deep Armor Swarm 100 -> Hourly Fusion",
+   "kind": "cloud_workflow",
+   "repo": "lixinyu-husn/ai-24x7-cloud-loop",
+   "workflow": "omni-deep-armor-swarm-100.yml",
+   "max_age_sec": 7200,
+   "last_run_conclusion": "success",
+   "last_run_at": "2026-12-29T15:57:51Z"
+  },
+  {
+   "id": "CLOUD:omni-deep-armor",
+   "name": "AI 24x7 Omni Deep Armor -> Uncensored (15m)",
+   "kind": "cloud_workflow",
+   "repo": "lixinyu-husn/ai-24x7-cloud-loop",
+   "workflow": "omni-deep-armor.yml",
+   "max_age_sec": 7200,
+   "last_run_conclusion": "success",
+   "last_run_at": "2026-12-29T15:58:05Z"
+  },
+  {
+   "id": "CLOUD:omni-efficiency-swarm-1000",
+   "name": "AI 24x7 Omni Efficiency Swarm 1000 -> T+1h Fusion",
+   "kind": "cloud_workflow",
+   "repo": "lixinyu-husn/ai-24x7-cloud-loop",
+   "workflow": "omni-efficiency-swarm-1000.yml",
+   "max_age_sec": 7200,
+   "last_run_conclusion": null,
+   "last_run_at": "2026-12-29T15:38:55Z"
+  },
+  {
+   "id": "CLOUD:omni-hourly-coupling",
+   "name": "AI 24x7 Omni Hourly Coupling & Recursive 100M Replacement (1H)",
+   "kind": "cloud_workflow",
+   "repo": "lixinyu-husn/ai-24x7-cloud-loop",
+   "workflow": "omni-hourly-coupling.yml",
+   "max_age_sec": 7200,
+   "last_run_conclusion": "success",
+   "last_run_at": "2026-12-29T15:55:26Z"
+  },
+  {
+   "id": "CLOUD:omni-relay-key-harvester",
+   "name": "AI 24x7 Omni Relay & Free Key Harvester (15m)",
+   "kind": "cloud_workflow",
+   "repo": "lixinyu-husn/ai-24x7-cloud-loop",
+   "workflow": "omni-relay-key-harvester.yml",
+   "max_age_sec": 7200,
+   "last_run_conclusion": "success",
+   "last_run_at": "2026-12-29T15:57:54Z"
+  },
+  {
+   "id": "CLOUD:omni-swarm-1e8",
+   "name": "AI 24x7 Omni 100M Self-Iterating Projects (5m)",
+   "kind": "cloud_workflow",
+   "repo": "lixinyu-husn/ai-24x7-cloud-loop",
+   "workflow": "omni-swarm-1e8.yml",
+   "max_age_sec": 7200,
+   "last_run_conclusion": null,
+   "last_run_at": "2026-12-29T16:12:08Z"
+  },
+  {
+   "id": "CLOUD:omni-web-video-sweep-v46",
+   "name": "omni-web-video-sweep-v46",
+   "kind": "cloud_workflow",
+   "repo": "lixinyu-husn/ai-24x7-cloud-loop",
+   "workflow": "omni-web-video-sweep-v46.yml",
+   "max_age_sec": 7200,
+   "last_run_conclusion": "success",
+   "last_run_at": "2026-12-29T15:57:53Z"
+  },
+  {
+   "id": "CLOUD:overnight-watchdog",
+   "name": "AI 24x7 Overnight Autonomous Watchdog (10m)",
+   "kind": "cloud_workflow",
+   "repo": "lixinyu-husn/ai-24x7-cloud-loop",
+   "workflow": "overnight-watchdog.yml",
+   "max_age_sec": 7200,
+   "last_run_conclusion": "success",
+   "last_run_at": "2026-12-29T15:57:13Z"
+  },
+  {
+   "id": "CLOUD:triad-keepalive-a",
+   "name": "AI 24x7 Triad Keepalive A (triangle mutual heal + real repair)",
+   "kind": "cloud_workflow",
+   "repo": "lixinyu-husn/ai-24x7-cloud-loop",
+   "workflow": "triad-keepalive-a.yml",
+   "max_age_sec": 7200,
+   "last_run_conclusion": "success",
+   "last_run_at": "2026-12-29T15:58:19Z"
+  },
+  {
+   "id": "CLOUD:triad-keepalive-b",
+   "name": "AI 24x7 Triad Keepalive B (triangle mutual heal + real repair)",
+   "kind": "cloud_workflow",
+   "repo": "lixinyu-husn/ai-24x7-cloud-loop",
+   "workflow": "triad-keepalive-b.yml",
+   "max_age_sec": 7200,
+   "last_run_conclusion": "success",
+   "last_run_at": "2026-12-29T15:58:22Z"
+  },
+  {
+   "id": "CLOUD:triad-keepalive-c",
+   "name": "AI 24x7 Triad Keepalive C (triangle mutual heal + real repair)",
+   "kind": "cloud_workflow",
+   "repo": "lixinyu-husn/ai-24x7-cloud-loop",
+   "workflow": "triad-keepalive-c.yml",
+   "max_age_sec": 7200,
+   "last_run_conclusion": "success",
+   "last_run_at": "2026-12-29T15:58:26Z"
+  },
+  {
+   "id": "CLOUD:wb-remote-healer",
+   "name": "WB Remote Healer (10m, free-model, zero WB restart)",
+   "kind": "cloud_workflow",
+   "repo": "lixinyu-husn/ai-24x7-cloud-loop",
+   "workflow": "wb-remote-healer.yml",
+   "max_age_sec": 7200,
+   "last_run_conclusion": "success",
+   "last_run_at": "2026-12-29T15:57:54Z"
+  },
+  {
+   "id": "CLOUD:wb-triad-a",
+   "name": "WB Remote Healer Triad A (24x7 conflict-free)",
+   "kind": "cloud_workflow",
+   "repo": "lixinyu-husn/ai-24x7-cloud-loop",
+   "workflow": "wb-triad-a.yml",
+   "max_age_sec": 7200,
+   "last_run_conclusion": "success",
+   "last_run_at": "2026-12-29T15:57:56Z"
+  },
+  {
+   "id": "CLOUD:wb-triad-b",
+   "name": "WB Remote Healer Triad B (24x7 conflict-free)",
+   "kind": "cloud_workflow",
+   "repo": "lixinyu-husn/ai-24x7-cloud-loop",
+   "workflow": "wb-triad-b.yml",
+   "max_age_sec": 7200,
+   "last_run_conclusion": "success",
+   "last_run_at": "2026-12-29T16:03:37Z"
+  },
+  {
+   "id": "CLOUD:wb-triad-c",
+   "name": "WB Remote Healer Triad C (24x7 conflict-free)",
+   "kind": "cloud_workflow",
+   "repo": "lixinyu-husn/ai-24x7-cloud-loop",
+   "workflow": "wb-triad-c.yml",
+   "max_age_sec": 7200,
+   "last_run_conclusion": "success",
+   "last_run_at": "2026-12-29T16:03:39Z"
+  },
+  {
+   "id": "CLOUD:wish-video-24x7",
+   "name": "Wish Video 24x7 (100 avatars + hourly fuse)",
+   "kind": "cloud_workflow",
+   "repo": "lixinyu-husn/ai-24x7-cloud-loop",
+   "workflow": "wish-video-24x7.yml",
+   "max_age_sec": 7200,
+   "last_run_conclusion": "failure",
+   "last_run_at": "2026-12-29T15:58:04Z"
+  },
+  {
+   "id": "CLOUD:wish-video-immortal",
+   "name": "Wish Video Immortal Watchdog (15m)",
+   "kind": "cloud_workflow",
+   "repo": "lixinyu-husn/ai-24x7-cloud-loop",
+   "workflow": "wish-video-immortal.yml",
+   "max_age_sec": 7200,
+   "last_run_conclusion": "success",
+   "last_run_at": "2026-12-29T15:26:54Z"
+  },
+  {
+   "id": "CROSS:wb-token-cloud-probe",
+   "name": "WB Token 云端永登保活探针",
+   "kind": "heartbeat_file",
+   "repo": "lixinyu-husn/wb-token-cloud-probe",
+   "heartbeat_repo": "lixinyu-husn/wb-token-cloud-probe",
+   "heartbeat_files": [
+    "state/heartbeat.json"
+   ],
+   "max_age_sec": 21600
+  },
+  {
+   "id": "LOCAL:qq-cloud-immortal-30layers",
+   "name": "QQ 多号云端永登 30 层保活",
+   "kind": "local_registered",
+   "repo": "lixinyu-husn/ai-24x7-cloud-loop",
+   "max_age_sec": 21600
+  },
+  {
+   "id": "LOCAL:wb-fifty-insurance",
+   "name": "WB 账号管家五十保险矩阵保活",
+   "kind": "local_registered",
+   "repo": "lixinyu-husn/ai-24x7-cloud-loop",
+   "max_age_sec": 21600
+  },
+  {
+   "id": "LOCAL:omni-1e8-swarm",
+   "name": "全知云上 1 亿自迭代 24x7 保活",
+   "kind": "local_registered",
+   "repo": "lixinyu-husn/ai-24x7-cloud-loop",
+   "max_age_sec": 21600
+  },
+  {
+   "id": "LOCAL:hub-sa-evolve-loop",
+   "name": "SA 进化循环与维护蜂巢本机常驻保活",
+   "kind": "local_registered",
+   "repo": "lixinyu-husn/ai-24x7-cloud-loop",
+   "max_age_sec": 21600
+  }
+ ]
+}
