@@ -1,6 +1,6 @@
 {
  "version": "2.1",
- "at": "2026-12-29T16:13:23+00:00",
+ "at": "2026-12-30T01:59:35+00:00",
  "total_baskets": 20,
  "total_guardians": 60,
  "guardians_per_project": 60,
@@ -43,7 +43,7 @@
    "guardian_count": 3,
    "runner_a": "ubuntu-24.04",
    "runner_b": "ubuntu-latest",
-   "runner_c": "ubuntu-latest"
+   "runner_c": "ubuntu-24.04"
   },
   {
    "basket": "B03",
@@ -52,8 +52,8 @@
    "role_count": 3,
    "guardian_count": 3,
    "runner_a": "ubuntu-latest",
-   "runner_b": "ubuntu-latest",
-   "runner_c": "ubuntu-24.04"
+   "runner_b": "ubuntu-24.04",
+   "runner_c": "ubuntu-latest"
   },
   {
    "basket": "B04",
@@ -73,7 +73,7 @@
    "guardian_count": 3,
    "runner_a": "ubuntu-24.04",
    "runner_b": "ubuntu-latest",
-   "runner_c": "ubuntu-latest"
+   "runner_c": "ubuntu-24.04"
   },
   {
    "basket": "B06",
@@ -82,8 +82,8 @@
    "role_count": 3,
    "guardian_count": 3,
    "runner_a": "ubuntu-latest",
-   "runner_b": "ubuntu-latest",
-   "runner_c": "ubuntu-24.04"
+   "runner_b": "ubuntu-24.04",
+   "runner_c": "ubuntu-latest"
   },
   {
    "basket": "B07",
@@ -103,7 +103,7 @@
    "guardian_count": 3,
    "runner_a": "ubuntu-24.04",
    "runner_b": "ubuntu-latest",
-   "runner_c": "ubuntu-latest"
+   "runner_c": "ubuntu-24.04"
   },
   {
    "basket": "B09",
@@ -112,8 +112,8 @@
    "role_count": 3,
    "guardian_count": 3,
    "runner_a": "ubuntu-latest",
-   "runner_b": "ubuntu-latest",
-   "runner_c": "ubuntu-24.04"
+   "runner_b": "ubuntu-24.04",
+   "runner_c": "ubuntu-latest"
   },
   {
    "basket": "B10",
@@ -133,7 +133,7 @@
    "guardian_count": 3,
    "runner_a": "ubuntu-24.04",
    "runner_b": "ubuntu-latest",
-   "runner_c": "ubuntu-latest"
+   "runner_c": "ubuntu-24.04"
   },
   {
    "basket": "B12",
@@ -142,8 +142,8 @@
    "role_count": 3,
    "guardian_count": 3,
    "runner_a": "ubuntu-latest",
-   "runner_b": "ubuntu-latest",
-   "runner_c": "ubuntu-24.04"
+   "runner_b": "ubuntu-24.04",
+   "runner_c": "ubuntu-latest"
   },
   {
    "basket": "B13",
@@ -163,7 +163,7 @@
    "guardian_count": 3,
    "runner_a": "ubuntu-24.04",
    "runner_b": "ubuntu-latest",
-   "runner_c": "ubuntu-latest"
+   "runner_c": "ubuntu-24.04"
   },
   {
    "basket": "B15",
@@ -172,8 +172,8 @@
    "role_count": 3,
    "guardian_count": 3,
    "runner_a": "ubuntu-latest",
-   "runner_b": "ubuntu-latest",
-   "runner_c": "ubuntu-24.04"
+   "runner_b": "ubuntu-24.04",
+   "runner_c": "ubuntu-latest"
   },
   {
    "basket": "B16",
@@ -193,7 +193,7 @@
    "guardian_count": 3,
    "runner_a": "ubuntu-24.04",
    "runner_b": "ubuntu-latest",
-   "runner_c": "ubuntu-latest"
+   "runner_c": "ubuntu-24.04"
   },
   {
    "basket": "B18",
@@ -202,8 +202,8 @@
    "role_count": 3,
    "guardian_count": 3,
    "runner_a": "ubuntu-latest",
-   "runner_b": "ubuntu-latest",
-   "runner_c": "ubuntu-24.04"
+   "runner_b": "ubuntu-24.04",
+   "runner_c": "ubuntu-latest"
   },
   {
    "basket": "B19",
@@ -223,7 +223,7 @@
    "guardian_count": 3,
    "runner_a": "ubuntu-24.04",
    "runner_b": "ubuntu-latest",
-   "runner_c": "ubuntu-latest"
+   "runner_c": "ubuntu-24.04"
   }
  ],
  "auto_24h_discovery": true,
