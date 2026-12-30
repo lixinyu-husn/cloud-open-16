@@ -33,7 +33,7 @@
    "guardian_count": 3,
    "runner_a": "ubuntu-latest",
    "runner_b": "ubuntu-24.04",
-   "runner_c": "macos-latest"
+   "runner_c": "ubuntu-latest"
   },
   {
    "basket": "B02",
@@ -42,7 +42,7 @@
    "role_count": 3,
    "guardian_count": 3,
    "runner_a": "ubuntu-24.04",
-   "runner_b": "macos-latest",
+   "runner_b": "ubuntu-latest",
    "runner_c": "ubuntu-latest"
   },
   {
@@ -51,7 +51,7 @@
    "cron": "6,26,46 * * * *",
    "role_count": 3,
    "guardian_count": 3,
-   "runner_a": "macos-latest",
+   "runner_a": "ubuntu-latest",
    "runner_b": "ubuntu-latest",
    "runner_c": "ubuntu-24.04"
   },
@@ -63,7 +63,7 @@
    "guardian_count": 3,
    "runner_a": "ubuntu-latest",
    "runner_b": "ubuntu-24.04",
-   "runner_c": "macos-latest"
+   "runner_c": "ubuntu-latest"
   },
   {
    "basket": "B05",
@@ -72,7 +72,7 @@
    "role_count": 3,
    "guardian_count": 3,
    "runner_a": "ubuntu-24.04",
-   "runner_b": "macos-latest",
+   "runner_b": "ubuntu-latest",
    "runner_c": "ubuntu-latest"
   },
   {
@@ -81,7 +81,7 @@
    "cron": "15,35,55 * * * *",
    "role_count": 3,
    "guardian_count": 3,
-   "runner_a": "macos-latest",
+   "runner_a": "ubuntu-latest",
    "runner_b": "ubuntu-latest",
    "runner_c": "ubuntu-24.04"
   },
@@ -93,7 +93,7 @@
    "guardian_count": 3,
    "runner_a": "ubuntu-latest",
    "runner_b": "ubuntu-24.04",
-   "runner_c": "macos-latest"
+   "runner_c": "ubuntu-latest"
   },
   {
    "basket": "B08",
@@ -102,7 +102,7 @@
    "role_count": 3,
    "guardian_count": 3,
    "runner_a": "ubuntu-24.04",
-   "runner_b": "macos-latest",
+   "runner_b": "ubuntu-latest",
    "runner_c": "ubuntu-latest"
   },
   {
@@ -111,7 +111,7 @@
    "cron": "24,44,4 * * * *",
    "role_count": 3,
    "guardian_count": 3,
-   "runner_a": "macos-latest",
+   "runner_a": "ubuntu-latest",
    "runner_b": "ubuntu-latest",
    "runner_c": "ubuntu-24.04"
   },
@@ -123,7 +123,7 @@
    "guardian_count": 3,
    "runner_a": "ubuntu-latest",
    "runner_b": "ubuntu-24.04",
-   "runner_c": "macos-latest"
+   "runner_c": "ubuntu-latest"
   },
   {
    "basket": "B11",
@@ -132,7 +132,7 @@
    "role_count": 3,
    "guardian_count": 3,
    "runner_a": "ubuntu-24.04",
-   "runner_b": "macos-latest",
+   "runner_b": "ubuntu-latest",
    "runner_c": "ubuntu-latest"
   },
   {
@@ -141,7 +141,7 @@
    "cron": "33,53,13 * * * *",
    "role_count": 3,
    "guardian_count": 3,
-   "runner_a": "macos-latest",
+   "runner_a": "ubuntu-latest",
    "runner_b": "ubuntu-latest",
    "runner_c": "ubuntu-24.04"
   },
@@ -153,7 +153,7 @@
    "guardian_count": 3,
    "runner_a": "ubuntu-latest",
    "runner_b": "ubuntu-24.04",
-   "runner_c": "macos-latest"
+   "runner_c": "ubuntu-latest"
   },
   {
    "basket": "B14",
@@ -162,7 +162,7 @@
    "role_count": 3,
    "guardian_count": 3,
    "runner_a": "ubuntu-24.04",
-   "runner_b": "macos-latest",
+   "runner_b": "ubuntu-latest",
    "runner_c": "ubuntu-latest"
   },
   {
@@ -171,7 +171,7 @@
    "cron": "42,2,22 * * * *",
    "role_count": 3,
    "guardian_count": 3,
-   "runner_a": "macos-latest",
+   "runner_a": "ubuntu-latest",
    "runner_b": "ubuntu-latest",
    "runner_c": "ubuntu-24.04"
   },
@@ -183,7 +183,7 @@
    "guardian_count": 3,
    "runner_a": "ubuntu-latest",
    "runner_b": "ubuntu-24.04",
-   "runner_c": "macos-latest"
+   "runner_c": "ubuntu-latest"
   },
   {
    "basket": "B17",
@@ -192,7 +192,7 @@
    "role_count": 3,
    "guardian_count": 3,
    "runner_a": "ubuntu-24.04",
-   "runner_b": "macos-latest",
+   "runner_b": "ubuntu-latest",
    "runner_c": "ubuntu-latest"
   },
   {
@@ -201,7 +201,7 @@
    "cron": "51,11,31 * * * *",
    "role_count": 3,
    "guardian_count": 3,
-   "runner_a": "macos-latest",
+   "runner_a": "ubuntu-latest",
    "runner_b": "ubuntu-latest",
    "runner_c": "ubuntu-24.04"
   },
@@ -213,7 +213,7 @@
    "guardian_count": 3,
    "runner_a": "ubuntu-latest",
    "runner_b": "ubuntu-24.04",
-   "runner_c": "macos-latest"
+   "runner_c": "ubuntu-latest"
   },
   {
    "basket": "B20",
@@ -222,10 +222,10 @@
    "role_count": 3,
    "guardian_count": 3,
    "runner_a": "ubuntu-24.04",
-   "runner_b": "macos-latest",
+   "runner_b": "ubuntu-latest",
    "runner_c": "ubuntu-latest"
   }
  ],
  "auto_24h_discovery": true,
- "runner_policy": "three distinct runner pools: ubuntu-latest / ubuntu-24.04 / macos-latest (rotated across baskets); windows queue removed due to chronic queued backlog"
+ "runner_policy": "two stable runner pools: ubuntu-latest / ubuntu-24.04 rotated across baskets; macos-latest and windows-latest removed from active schedule due to chronic queue backlog"
 }
