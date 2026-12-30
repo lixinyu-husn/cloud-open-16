@@ -287,12 +287,14 @@ def cross_triangle_repair(gh, basket, role, registry, tpl_text, receipts):
     """跨三角互修：按稳定 hash 分片巡检别的三角，整体死亡则跨仓库修好它。"""
     baskets = registry.get("baskets", [])
     ridx = ROLES.index(role)
+    basket_idx = next((i for i, x in enumerate(baskets) if x.get("basket") == basket), 0)
     for b in baskets:
         bid = b["basket"]
+        bidx = next((i for i, x in enumerate(baskets) if x.get("basket") == bid), 0)
+        if bidx != (basket_idx * 3 + ridx) % max(1, len(baskets)):
+            continue  # 每个监管者只查 1 个外部三角；每个外部三角由 3 个监管者交叉覆盖
         if bid == basket:
             continue
-        if stable_pick(bid, 3) != ridx:
-            continue  # 三角色分片覆盖 100% 外部三角，单角只查约 1/3
         bgh = GH(b["repo"], gh.tok)
         wfs = bgh.workflows()
         wf_ok = GUARDIAN_WF in wfs and wfs[GUARDIAN_WF].get("state") == "active"
@@ -397,7 +399,9 @@ def main():
     hb = {
         "role": "TRIAD-" + a.basket + "-" + a.role,
         "basket": a.basket, "triad": a.basket, "guardian_role": a.role,
-        "repo": repo, "status": "alive", "source": a.source, "at": utc(),
+        "repo": repo,
+        "status": "alive" if not any(not c.get("healthy") for c in checks) else "stage_degraded",
+        "source": a.source, "at": utc(),
         "runner_os": basket_cfg.get("runner_" + a.role, RUNNERS[a.role]),
         "triangle_size": 3,
         "guardians_per_project": int(projects.get("min_guardians", 60)),
@@ -409,6 +413,13 @@ def main():
                                "enrolled_this_run": [r["new_tasks"] for r in receipts
                                                      if r.get("type") == "auto_24h_discovery"]},
         "sibling_roles": [r for r in ROLES if r != a.role],
+        "stage_health": {"checked": len(checks),
+                         "healthy": sum(1 for c in checks if c.get("healthy")),
+                         "dead": [c["id"] for c in checks if not c.get("healthy")],
+                         "repaired": [r.get("id") for r in receipts
+                                      if r.get("result") in ("repaired", "dispatched")],
+                         "stage_kinds": ["DISCOVER", "SCHEDULE", "EXECUTE",
+                                         "CHECK", "REPAIR", "HEARTBEAT", "ISOLATE"]},
         "checks": checks,
         "repair_receipts": receipts,
         "isolation": {"independent_repo": True, "independent_state_namespace": True,
