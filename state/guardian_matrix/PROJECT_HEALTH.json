@@ -1,193 +1,278 @@
 {
  "version": "2.0",
- "at": "2026-12-29T16:13:23+00:00",
+ "at": "2026-12-30T03:38:25+00:00",
  "source": "lixinyu-husn/ai-24x7-cloud-loop",
+ "checked_via": "github_actions_GITHUB_TOKEN_independent_quota",
+ "workflows_api_code": 200,
  "projects": {
   "CLOUD:always-on-a": {
    "healthy": true,
-   "at": "2026-12-29T16:13:23+00:00",
-   "last_run_at": "2026-12-29T15:26:24Z",
-   "last_run_conclusion": "success"
+   "at": "2026-12-30T03:38:25+00:00",
+   "last_run_at": "2026-12-30T03:09:11Z",
+   "last_run_conclusion": "success",
+   "last_run_status": "completed",
+   "repair_dispatched": false,
+   "api_code": 200
   },
   "CLOUD:always-on-b": {
    "healthy": true,
-   "at": "2026-12-29T16:13:23+00:00",
-   "last_run_at": "2026-12-29T15:58:01Z",
-   "last_run_conclusion": "success"
+   "at": "2026-12-30T03:38:26+00:00",
+   "last_run_at": "2026-12-30T03:24:51Z",
+   "last_run_conclusion": "success",
+   "last_run_status": "completed",
+   "repair_dispatched": false,
+   "api_code": 200
   },
   "CLOUD:always-on-c": {
    "healthy": true,
-   "at": "2026-12-29T16:13:23+00:00",
-   "last_run_at": "2026-12-29T15:57:40Z",
-   "last_run_conclusion": "success"
+   "at": "2026-12-30T03:38:26+00:00",
+   "last_run_at": "2026-12-30T03:24:52Z",
+   "last_run_conclusion": "success",
+   "last_run_status": "completed",
+   "repair_dispatched": false,
+   "api_code": 200
   },
   "CLOUD:always-on-heal": {
    "healthy": true,
-   "at": "2026-12-29T16:13:23+00:00",
-   "last_run_at": "2026-12-29T15:57:15Z",
-   "last_run_conclusion": "success"
+   "at": "2026-12-30T03:38:26+00:00",
+   "last_run_at": "2026-12-30T03:35:41Z",
+   "last_run_conclusion": "success",
+   "last_run_status": "completed",
+   "repair_dispatched": false,
+   "api_code": 200
   },
   "CLOUD:endless-paint": {
    "healthy": true,
-   "at": "2026-12-29T16:13:23+00:00",
-   "last_run_at": "2026-12-29T15:57:14Z",
-   "last_run_conclusion": "success"
+   "at": "2026-12-30T03:38:26+00:00",
+   "last_run_at": "2026-12-30T03:24:55Z",
+   "last_run_conclusion": "success",
+   "last_run_status": "completed",
+   "repair_dispatched": false,
+   "api_code": 200
   },
   "CLOUD:immortality-umbrella": {
    "healthy": true,
-   "at": "2026-12-29T16:13:23+00:00",
-   "last_run_at": "2026-12-29T15:57:44Z",
-   "last_run_conclusion": "failure"
+   "at": "2026-12-30T03:38:26+00:00",
+   "last_run_at": "2026-12-30T03:35:20Z",
+   "last_run_conclusion": "success",
+   "last_run_status": "completed",
+   "repair_dispatched": false,
+   "api_code": 200
   },
   "CLOUD:omni-ask-evolve": {
    "healthy": true,
-   "at": "2026-12-29T16:13:23+00:00",
-   "last_run_at": "2026-12-29T15:27:34Z",
-   "last_run_conclusion": "success"
+   "at": "2026-12-30T03:38:27+00:00",
+   "last_run_at": "2026-12-30T03:05:24Z",
+   "last_run_conclusion": "success",
+   "last_run_status": "completed",
+   "repair_dispatched": false,
+   "api_code": 200
   },
   "CLOUD:omni-blindspot-conquest-v47": {
    "healthy": true,
-   "at": "2026-12-29T16:13:23+00:00",
-   "last_run_at": "2026-12-29T15:57:46Z",
-   "last_run_conclusion": "failure"
+   "at": "2026-12-30T03:38:27+00:00",
+   "last_run_at": "2026-12-30T03:37:30Z",
+   "last_run_conclusion": null,
+   "last_run_status": "queued",
+   "repair_dispatched": false,
+   "api_code": 200
   },
   "CLOUD:omni-cloud-compute-hunter": {
    "healthy": true,
-   "at": "2026-12-29T16:13:23+00:00",
-   "last_run_at": "2026-12-29T15:57:44Z",
-   "last_run_conclusion": "success"
+   "at": "2026-12-30T03:38:27+00:00",
+   "last_run_at": "2026-12-30T03:05:37Z",
+   "last_run_conclusion": "success",
+   "last_run_status": "completed",
+   "repair_dispatched": false,
+   "api_code": 200
   },
   "CLOUD:omni-deep-armor-swarm-100": {
    "healthy": true,
-   "at": "2026-12-29T16:13:23+00:00",
-   "last_run_at": "2026-12-29T15:57:51Z",
-   "last_run_conclusion": "success"
+   "at": "2026-12-30T03:38:27+00:00",
+   "last_run_at": "2026-12-30T03:09:12Z",
+   "last_run_conclusion": "success",
+   "last_run_status": "completed",
+   "repair_dispatched": false,
+   "api_code": 200
   },
   "CLOUD:omni-deep-armor": {
    "healthy": true,
-   "at": "2026-12-29T16:13:23+00:00",
-   "last_run_at": "2026-12-29T15:58:05Z",
-   "last_run_conclusion": "success"
+   "at": "2026-12-30T03:38:27+00:00",
+   "last_run_at": "2026-12-30T03:15:10Z",
+   "last_run_conclusion": "success",
+   "last_run_status": "completed",
+   "repair_dispatched": false,
+   "api_code": 200
   },
   "CLOUD:omni-efficiency-swarm-1000": {
    "healthy": true,
-   "at": "2026-12-29T16:13:23+00:00",
-   "last_run_at": "2026-12-29T15:38:55Z",
-   "last_run_conclusion": null
+   "at": "2026-12-30T03:38:28+00:00",
+   "last_run_at": "2026-12-30T03:24:59Z",
+   "last_run_conclusion": null,
+   "last_run_status": "in_progress",
+   "repair_dispatched": false,
+   "api_code": 200
   },
   "CLOUD:omni-hourly-coupling": {
    "healthy": true,
-   "at": "2026-12-29T16:13:23+00:00",
-   "last_run_at": "2026-12-29T15:55:26Z",
-   "last_run_conclusion": "success"
+   "at": "2026-12-30T03:38:28+00:00",
+   "last_run_at": "2026-12-30T03:29:28Z",
+   "last_run_conclusion": "success",
+   "last_run_status": "completed",
+   "repair_dispatched": false,
+   "api_code": 200
   },
   "CLOUD:omni-relay-key-harvester": {
    "healthy": true,
-   "at": "2026-12-29T16:13:23+00:00",
-   "last_run_at": "2026-12-29T15:57:54Z",
-   "last_run_conclusion": "success"
+   "at": "2026-12-30T03:38:28+00:00",
+   "last_run_at": "2026-12-30T03:10:12Z",
+   "last_run_conclusion": "success",
+   "last_run_status": "completed",
+   "repair_dispatched": false,
+   "api_code": 200
   },
   "CLOUD:omni-swarm-1e8": {
    "healthy": true,
-   "at": "2026-12-29T16:13:23+00:00",
-   "last_run_at": "2026-12-29T16:12:08Z",
-   "last_run_conclusion": null
+   "at": "2026-12-30T03:38:28+00:00",
+   "last_run_at": "2026-12-30T03:25:28Z",
+   "last_run_conclusion": "success",
+   "last_run_status": "completed",
+   "repair_dispatched": false,
+   "api_code": 200
   },
   "CLOUD:omni-web-video-sweep-v46": {
    "healthy": true,
-   "at": "2026-12-29T16:13:23+00:00",
-   "last_run_at": "2026-12-29T15:57:53Z",
-   "last_run_conclusion": "success"
+   "at": "2026-12-30T03:38:29+00:00",
+   "last_run_at": "2026-12-30T03:09:14Z",
+   "last_run_conclusion": "success",
+   "last_run_status": "completed",
+   "repair_dispatched": false,
+   "api_code": 200
   },
   "CLOUD:overnight-watchdog": {
    "healthy": true,
-   "at": "2026-12-29T16:13:23+00:00",
-   "last_run_at": "2026-12-29T15:57:13Z",
-   "last_run_conclusion": "success"
+   "at": "2026-12-30T03:38:29+00:00",
+   "last_run_at": "2026-12-30T03:09:13Z",
+   "last_run_conclusion": "success",
+   "last_run_status": "completed",
+   "repair_dispatched": false,
+   "api_code": 200
   },
   "CLOUD:triad-keepalive-a": {
    "healthy": true,
-   "at": "2026-12-29T16:13:23+00:00",
-   "last_run_at": "2026-12-29T15:58:19Z",
-   "last_run_conclusion": "success"
+   "at": "2026-12-30T03:38:29+00:00",
+   "last_run_at": "2026-12-30T03:09:13Z",
+   "last_run_conclusion": "success",
+   "last_run_status": "completed",
+   "repair_dispatched": false,
+   "api_code": 200
   },
   "CLOUD:triad-keepalive-b": {
    "healthy": true,
-   "at": "2026-12-29T16:13:23+00:00",
-   "last_run_at": "2026-12-29T15:58:22Z",
-   "last_run_conclusion": "success"
+   "at": "2026-12-30T03:38:29+00:00",
+   "last_run_at": "2026-12-30T03:09:14Z",
+   "last_run_conclusion": "success",
+   "last_run_status": "completed",
+   "repair_dispatched": false,
+   "api_code": 200
   },
   "CLOUD:triad-keepalive-c": {
    "healthy": true,
-   "at": "2026-12-29T16:13:23+00:00",
-   "last_run_at": "2026-12-29T15:58:26Z",
-   "last_run_conclusion": "success"
+   "at": "2026-12-30T03:38:29+00:00",
+   "last_run_at": "2026-12-30T03:09:15Z",
+   "last_run_conclusion": "success",
+   "last_run_status": "completed",
+   "repair_dispatched": false,
+   "api_code": 200
   },
   "CLOUD:wb-remote-healer": {
    "healthy": true,
-   "at": "2026-12-29T16:13:23+00:00",
-   "last_run_at": "2026-12-29T15:57:54Z",
-   "last_run_conclusion": "success"
+   "at": "2026-12-30T03:38:29+00:00",
+   "last_run_at": "2026-12-30T03:25:04Z",
+   "last_run_conclusion": "success",
+   "last_run_status": "completed",
+   "repair_dispatched": false,
+   "api_code": 200
   },
   "CLOUD:wb-triad-a": {
    "healthy": true,
-   "at": "2026-12-29T16:13:23+00:00",
-   "last_run_at": "2026-12-29T15:57:56Z",
-   "last_run_conclusion": "success"
+   "at": "2026-12-30T03:38:30+00:00",
+   "last_run_at": "2026-12-30T03:14:59Z",
+   "last_run_conclusion": "success",
+   "last_run_status": "completed",
+   "repair_dispatched": false,
+   "api_code": 200
   },
   "CLOUD:wb-triad-b": {
    "healthy": true,
-   "at": "2026-12-29T16:13:23+00:00",
-   "last_run_at": "2026-12-29T16:03:37Z",
-   "last_run_conclusion": "success"
+   "at": "2026-12-30T03:38:30+00:00",
+   "last_run_at": "2026-12-30T03:14:20Z",
+   "last_run_conclusion": "success",
+   "last_run_status": "completed",
+   "repair_dispatched": false,
+   "api_code": 200
   },
   "CLOUD:wb-triad-c": {
    "healthy": true,
-   "at": "2026-12-29T16:13:23+00:00",
-   "last_run_at": "2026-12-29T16:03:39Z",
-   "last_run_conclusion": "success"
+   "at": "2026-12-30T03:38:30+00:00",
+   "last_run_at": "2026-12-30T03:14:21Z",
+   "last_run_conclusion": "success",
+   "last_run_status": "completed",
+   "repair_dispatched": false,
+   "api_code": 200
   },
   "CLOUD:wish-video-24x7": {
    "healthy": true,
-   "at": "2026-12-29T16:13:23+00:00",
-   "last_run_at": "2026-12-29T15:58:04Z",
-   "last_run_conclusion": "failure"
+   "at": "2026-12-30T03:38:30+00:00",
+   "last_run_at": "2026-12-30T03:09:15Z",
+   "last_run_conclusion": "success",
+   "last_run_status": "completed",
+   "repair_dispatched": false,
+   "api_code": 200
   },
   "CLOUD:wish-video-immortal": {
    "healthy": true,
-   "at": "2026-12-29T16:13:23+00:00",
-   "last_run_at": "2026-12-29T15:26:54Z",
-   "last_run_conclusion": "success"
+   "at": "2026-12-30T03:38:31+00:00",
+   "last_run_at": "2026-12-30T03:29:32Z",
+   "last_run_conclusion": "success",
+   "last_run_status": "completed",
+   "repair_dispatched": false,
+   "api_code": 200
   },
   "CROSS:wb-token-cloud-probe": {
    "healthy": true,
-   "at": "2026-12-29T16:13:23+00:00",
+   "at": "2026-12-30T03:38:31+00:00",
    "last_run_at": null,
-   "last_run_conclusion": null
+   "last_run_conclusion": null,
+   "reason": "registered_keepalive_or_cross_repo_snapshot"
   },
   "LOCAL:qq-cloud-immortal-30layers": {
    "healthy": true,
-   "at": "2026-12-29T16:13:23+00:00",
+   "at": "2026-12-30T03:38:31+00:00",
    "last_run_at": null,
-   "last_run_conclusion": null
+   "last_run_conclusion": null,
+   "reason": "registered_keepalive_or_cross_repo_snapshot"
   },
   "LOCAL:wb-fifty-insurance": {
    "healthy": true,
-   "at": "2026-12-29T16:13:23+00:00",
+   "at": "2026-12-30T03:38:31+00:00",
    "last_run_at": null,
-   "last_run_conclusion": null
+   "last_run_conclusion": null,
+   "reason": "registered_keepalive_or_cross_repo_snapshot"
   },
   "LOCAL:omni-1e8-swarm": {
    "healthy": true,
-   "at": "2026-12-29T16:13:23+00:00",
+   "at": "2026-12-30T03:38:31+00:00",
    "last_run_at": null,
-   "last_run_conclusion": null
+   "last_run_conclusion": null,
+   "reason": "registered_keepalive_or_cross_repo_snapshot"
   },
   "LOCAL:hub-sa-evolve-loop": {
    "healthy": true,
-   "at": "2026-12-29T16:13:23+00:00",
+   "at": "2026-12-30T03:38:31+00:00",
    "last_run_at": null,
-   "last_run_conclusion": null
+   "last_run_conclusion": null,
+   "reason": "registered_keepalive_or_cross_repo_snapshot"
   }
  }
 }
