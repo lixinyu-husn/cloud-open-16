@@ -5,6 +5,7 @@ import concurrent.futures as cf
 import datetime as dt
 import json
 import sys
+import time
 from collections import Counter, defaultdict
 from pathlib import Path
 
@@ -13,9 +14,32 @@ sys.path.insert(0, str(HERE))
 import deploy_matrix as dm
 import graphql_verify as g
 
-R = json.loads((HERE / "REGISTRY.json").read_text(encoding="utf-8"))
-P = json.loads((HERE / "KEEPALIVE_PROJECTS.json").read_text(encoding="utf-8"))
-PROJECT_IDS = [p["id"] for p in P["projects"]]
+
+def read_json(path, default=None):
+    """Z 盘 rclone 挂载偶发 Errno 22/EIO，必须重试后再判定。"""
+    for _ in range(20):
+        try:
+            return json.loads(Path(path).read_text(encoding="utf-8"))
+        except Exception:
+            time.sleep(0.6)
+    return default
+
+
+def write_text(path, text):
+    for _ in range(20):
+        try:
+            Path(path).write_text(text, encoding="utf-8")
+            if Path(path).read_text(encoding="utf-8") == text:
+                return True
+        except Exception:
+            time.sleep(0.6)
+    return False
+
+
+R = read_json(HERE / "REGISTRY.json", {"baskets": []})
+P = read_json(HERE / "KEEPALIVE_PROJECTS.json", {"projects": []})
+PROJECTS = {p["id"]: p for p in P.get("projects", [])}
+PROJECT_IDS = [p["id"] for p in P.get("projects", [])]
 STAGE_KINDS = ["DISCOVER", "SCHEDULE", "EXECUTE", "CHECK", "REPAIR", "HEARTBEAT", "ISOLATE"]
 
 
@@ -63,8 +87,12 @@ def analyze(rows):
                     dead_by_project[cid] += 1
                     dead_by_reason[c.get("reason", "")] += 1
                     if cid not in repaired:
+                        proj = PROJECTS.get(cid, {})
                         unrepaired.append({"basket": row["basket"], "role": row["role"],
-                                           "id": cid, "reason": c.get("reason", "")})
+                                           "id": cid, "reason": c.get("reason", ""),
+                                           "repo": proj.get("repo") or row["repo"],
+                                           "workflow": proj.get("workflow", ""),
+                                           "kind": proj.get("kind", "cloud_workflow")})
             stages = {
                 "DISCOVER": bool((hb.get("auto_24h_discovery") or {}).get("enabled")),
                 "SCHEDULE": bool(hb.get("at")),
@@ -98,23 +126,48 @@ def analyze(rows):
         "dead_by_project": dead_by_project.most_common(20),
         "dead_by_reason": dead_by_reason.most_common(10),
         "unrepaired_samples": unrepaired,
+        "unrepaired_targets": sorted({(x["id"], x.get("repo"), x.get("workflow"), x.get("kind"))
+                                      for x in unrepaired}, key=lambda t: str(t)),
         "guardian_stages": guardian_stages,
     }
 
 
-def repair_dead_stages(rep, max_dispatches=12):
-    """REST 恢复后按环节精确补救：对未补救死环节 dispatch 对应 workflow，不重复。"""
+def repair_dead_stages(rep, max_dispatches=None):
+    """REST 恢复后按环节精确补救：全量未补救死环节逐一映射到真实 workflow/repo 修复，不截断、不重复。"""
     todo = defaultdict(set)
     for x in rep["unrepaired_samples"]:
         cid = x["id"]
-        if cid.startswith("CLOUD:"):
-            todo[cid].add(x["repo"])
-    done = []
-    for cid, repos in list(todo.items())[:max_dispatches]:
-        wf = cid[len("CLOUD:"):] + ".yml"
-        repo = next(iter(repos))
-        ok, code = dm.dispatch(wf, "stage-repair-" + cid, repo=repo)
-        done.append({"stage_id": cid, "workflow": wf, "repo": repo, "ok": ok, "code": code})
+        proj = PROJECTS.get(cid, {})
+        repo = x.get("repo") or proj.get("repo") or dm.MAIN_REPO
+        kind = x.get("kind") or proj.get("kind") or "cloud_workflow"
+        wf = x.get("workflow") or proj.get("workflow") or ""
+        if kind == "cloud_workflow" and not wf and cid.startswith("CLOUD:"):
+            wf = cid[len("CLOUD:"):] + ".yml"
+        hb_file = (proj.get("heartbeat_files") or ["state/heartbeat.json"])[0]
+        todo[(cid, repo, wf, kind, hb_file)].add(x["basket"] + ":" + x["role"])
+    items = sorted(todo.items(), key=lambda kv: str(kv[0]))
+    if max_dispatches is not None:
+        items = items[:max_dispatches]
+    def fix_one(item):
+        (cid, repo, wf, kind, hb_file), guardians = item
+        reason = "stage-repair-" + cid
+        if kind == "cloud_workflow" and wf:
+            ok, code = dm.dispatch(wf, reason, repo=repo)
+            mode = "dispatch"
+        elif kind == "heartbeat_file":
+            ok, _ = dm.put_json(hb_file, {"at": dm.utc(), "revived_by": "stage_guardian",
+                                          "project": cid}, "stage repair heartbeat " + cid, repo=repo)
+            ok, code = bool(ok), (200 if ok else 0)
+            mode = "heartbeat_rebuild"
+        else:
+            ok, code = False, "no_direct_action_channel"
+            mode = "guardian_engine_required"
+        return {"stage_id": cid, "workflow": wf, "repo": repo, "mode": mode,
+                "guardian_count": len(guardians), "guardians": sorted(guardians)[:6],
+                "ok": bool(ok), "code": code}
+
+    with cf.ThreadPoolExecutor(max_workers=5) as ex:
+        done = list(ex.map(fix_one, items))
     return done
 
 
@@ -142,21 +195,34 @@ def write_report(rep):
             x["basket"], x["role"], mark(x["hb_alive"]), mark(s["DISCOVER"]), mark(s["SCHEDULE"]),
             mark(s["EXECUTE"]), mark(s["CHECK"]), mark(s["REPAIR"]), mark(s["HEARTBEAT"]),
             mark(s["ISOLATE"]), x["dead_checks"], x["unrepaired_checks"]))
-    (HERE / "环节级保活验收报告.md").write_text("\n".join(lines) + "\n", encoding="utf-8")
-    (HERE / "STAGE_HEALTH.json").write_text(json.dumps(rep, ensure_ascii=False, indent=1) + "\n", encoding="utf-8")
+    write_text(HERE / "环节级保活验收报告.md", "\n".join(lines) + "\n")
+    write_text(HERE / "STAGE_HEALTH.json", json.dumps(rep, ensure_ascii=False, indent=1) + "\n")
 
 
 def main():
-    rep = analyze(fetch_all())
+    rep = read_json(HERE / "STAGE_HEALTH.json", None) if "--repair-only" in sys.argv else analyze(fetch_all())
+    if rep is None:
+        print("NO_CACHED_STAGE_HEALTH", flush=True)
+        return
     write_report(rep)
-    print("STAGE_VERIFY", "stages=%d/%d" % (rep["stages_alive"], rep["stages_total"]),
-          "checks=%d/%d" % (rep["alive_stage_checks"], rep["total_stage_checks"]),
-          "dead=%d" % rep["dead_stage_checks"],
-          "unrepaired=%d" % rep["unrepaired_dead_stages"],
-          "project_alive_stage_dead=%d" % rep["project_alive_but_stage_dead"], flush=True)
-    print("TOP_DEAD", rep["dead_by_project"][:6], flush=True)
-    if "--repair" in sys.argv:
-        print("STAGE_REPAIR", repair_dead_stages(rep), flush=True)
+    if "--repair-only" not in sys.argv:
+        print("STAGE_VERIFY", "stages=%d/%d" % (rep["stages_alive"], rep["stages_total"]),
+              "checks=%d/%d" % (rep["alive_stage_checks"], rep["total_stage_checks"]),
+              "dead=%d" % rep["dead_stage_checks"],
+              "unrepaired=%d" % rep["unrepaired_dead_stages"],
+              "project_alive_stage_dead=%d" % rep["project_alive_but_stage_dead"], flush=True)
+        print("TOP_DEAD", rep["dead_by_project"][:6], flush=True)
+    if "--repair" in sys.argv or "--repair-only" in sys.argv:
+        results = repair_dead_stages(rep)
+        plan = {"at": rep["at"], "unrepaired_dead_stages": rep["unrepaired_dead_stages"],
+                "project_alive_but_stage_dead": rep["project_alive_but_stage_dead"],
+                "target_count": len(results),
+                "ok_count": sum(1 for r in results if r["ok"]),
+                "dead_by_project": rep["dead_by_project"],
+                "dead_by_reason": rep["dead_by_reason"],
+                "repairs": results}
+        write_text(HERE / "STAGE_REPAIR_PLAN.json", json.dumps(plan, ensure_ascii=False, indent=1) + "\n")
+        print("STAGE_REPAIR", "targets=%d ok=%d" % (len(results), plan["ok_count"]), flush=True)
 
 
 if __name__ == "__main__":

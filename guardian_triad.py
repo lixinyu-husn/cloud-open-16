@@ -37,7 +37,8 @@ PROJECT_STALE_SEC = 3600        # 60 分钟判项目心跳陈旧
 ACTION_COOLDOWN_SEC = 300       # 同动作 5 分钟冷却
 RUN_TIMEOUT = 18
 ROLES = ("A", "B", "C")
-RUNNERS = {"A": "ubuntu-latest", "B": "windows-latest", "C": "macos-latest"}
+RUNNERS = {"A": "ubuntu-latest", "B": "ubuntu-24.04", "C": "ubuntu-latest"}
+IN_FLIGHT_STATUSES = ("in_progress", "queued", "pending", "requested", "waiting")
 
 
 def utc():
@@ -77,9 +78,11 @@ class GH:
         self.repo = repo
         self.tok = tok or token()
         self.base = API + "/" + repo
+        self.last_code = 0
 
     def req(self, method, path, payload=None, timeout=RUN_TIMEOUT):
         if not self.tok:
+            self.last_code = 0
             return {"_error": "no_token"}, 0
         data = json.dumps(payload).encode("utf-8") if payload is not None else None
         r = urllib.request.Request(
@@ -91,11 +94,14 @@ class GH:
         try:
             with urllib.request.urlopen(r, timeout=timeout) as resp:
                 b = resp.read().decode("utf-8", "replace")
+                self.last_code = resp.status
                 return (json.loads(b) if b.strip() else {}), resp.status
         except urllib.error.HTTPError as e:
+            self.last_code = e.code
             return {"_http_error": e.code,
                     "body": e.read().decode("utf-8", "replace")[:160]}, e.code
         except Exception as e:
+            self.last_code = 0
             return {"_error": str(e)[:140]}, 0
 
     def get_json(self, rel):
@@ -137,18 +143,25 @@ class GH:
     def put_json(self, rel, obj, msg):
         return self.put_text(rel, json.dumps(obj, ensure_ascii=False, indent=1) + "\n", msg)
 
-    def workflows(self):
+    def workflows_ex(self):
+        """返回 (workflows, http_code)，禁止把 403/429/网络错误误判成 workflow_missing。"""
         d, code = self.req("GET", "actions/workflows")
         if code != 200 or not isinstance(d, dict):
-            return {}
-        return {w["path"].split("/")[-1]: w for w in d.get("workflows", [])}
+            return {}, code
+        return {w["path"].split("/")[-1]: w for w in d.get("workflows", [])}, code
 
-    def last_run(self, wf):
+    def workflows(self):
+        return self.workflows_ex()[0]
+
+    def last_run_ex(self, wf):
         d, code = self.req("GET", "actions/workflows/" + wf + "/runs?per_page=2")
         if code != 200 or not isinstance(d, dict):
-            return {}
+            return {}, code
         runs = d.get("workflow_runs", [])
-        return runs[0] if runs else {}
+        return (runs[0] if runs else {}), code
+
+    def last_run(self, wf):
+        return self.last_run_ex(wf)[0]
 
     def dispatch(self, wf, reason):
         d, code = self.req("POST", "actions/workflows/" + wf + "/dispatches",
@@ -196,7 +209,13 @@ def check_project(gh, proj, health):
             "repo": proj.get("repo", ""), "healthy": True, "reason": ""}
     if kind == "cloud_workflow" and proj.get("workflow"):
         target = GH(proj.get("repo") or MAIN_REPO, gh.tok)
-        wfs = target.workflows()
+        wfs, wcode = target.workflows_ex()
+        if wcode != 200:
+            if snap.get("healthy") is True and (age_sec(snap.get("at")) or 99999) <= 14400:
+                info.update(healthy=True, reason="api_unavailable_snapshot_fallback", api_code=wcode)
+            else:
+                info.update(healthy=False, reason="api_unavailable:%s" % wcode)
+            return info
         wf = proj["workflow"]
         if wf not in wfs:
             info.update(healthy=False, reason="workflow_missing")
@@ -204,18 +223,30 @@ def check_project(gh, proj, health):
         if wfs[wf].get("state") != "active":
             info.update(healthy=False, reason="workflow_inactive")
             return info
-        run = target.last_run(wf)
+        run, rcode = target.last_run_ex(wf)
+        if rcode != 200:
+            if snap.get("healthy") is True and (age_sec(snap.get("at")) or 99999) <= 14400:
+                info.update(healthy=True, reason="api_unavailable_snapshot_fallback", api_code=rcode)
+            else:
+                info.update(healthy=False, reason="api_unavailable:%s" % rcode)
+            return info
         if not run:
             info.update(healthy=False, reason="no_runs")
             return info
-        if run.get("status") not in ("in_progress", "queued") and run.get("conclusion") != "success":
+        if run.get("status") in IN_FLIGHT_STATUSES:
+            info.update(healthy=True, reason="in_flight:" + str(run.get("status")))
+            return info
+        if run.get("conclusion") != "success":
             info.update(healthy=False, reason="last_run_failed:" + str(run.get("conclusion")))
             return info
         return info
     if kind == "heartbeat_file" and proj.get("heartbeat_repo"):
         target = GH(proj["heartbeat_repo"], gh.tok)
         for rel in proj.get("heartbeat_files", []):
-            obj, _ = target.get_json(rel)
+            obj, hcode = target.get_json(rel)
+            if hcode not in (200, 404):
+                info.update(healthy=False, reason="api_unavailable:%s" % hcode)
+                return info
             a = age_sec((obj or {}).get("at") or (obj or {}).get("now_utc"))
             if a is None or a > int(proj.get("max_age_sec", PROJECT_STALE_SEC)):
                 info.update(healthy=False, reason="heartbeat_stale_or_missing:" + rel)
@@ -230,6 +261,18 @@ def check_project(gh, proj, health):
 def repair_project(gh, proj, info, receipts):
     """真实修复保活项目：在目标仓库落冷却锁 + dispatch 目标 workflow / 重建心跳。"""
     target_repo = proj.get("repo") or proj.get("heartbeat_repo") or gh.repo
+    if info["reason"].startswith("api_unavailable"):
+        receipts.append({"type": "project", "id": proj["id"], "result": "api_unavailable",
+                         "reason": info["reason"]})
+        return
+    if info["reason"].startswith("api_unavailable"):
+        receipts.append({"type": "project", "id": proj["id"], "result": "api_unavailable",
+                         "reason": info["reason"]})
+        return
+    if info["reason"].startswith("api_unavailable"):
+        receipts.append({"type": "project", "id": proj["id"], "result": "api_unavailable",
+                         "reason": info["reason"]})
+        return
     target = GH(target_repo, gh.tok)
     key = "proj:" + proj["id"] + ":" + info["reason"].split(":")[0]
     ok, _ = cooldown_pass(target, key)
