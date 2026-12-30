@@ -1,0 +1,21 @@
+{
+  "key_id": "K34",
+  "generation": 1,
+  "salt": "4260647a8f4a87a29820e34186fc6373",
+  "owner_name": "陈",
+  "owner_uid": "e6cd3eea-d77b-4424-b508-0bf006b24474",
+  "base_fp": "8ffe6889989e",
+  "server_repo": "lixinyu-husn/cloud-open-16",
+  "envelope": "keys/K34-gen1.enc",
+  "cron": "33 */2 * * *",
+  "concurrency_group": "eternal-K34",
+  "triad_group": "T12",
+  "triad_role": "A",
+  "peers": [
+    "K35",
+    "K36",
+    "K49",
+    "K50"
+  ],
+  "credential_status": "pending_relogin"
+}
