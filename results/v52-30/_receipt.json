@@ -1,0 +1,23 @@
+{
+  "id": "v52-30",
+  "status": "failed",
+  "started_at": "2026-12-30T03:31:25+00:00",
+  "finished_at": "2026-12-30T03:31:25+00:00",
+  "duration_sec": 0.06,
+  "runner": "github-actions",
+  "runner_os": "posix",
+  "payload": {
+    "type": "python",
+    "keys": [
+      "code"
+    ]
+  },
+  "files": [
+    {
+      "path": "job.py",
+      "bytes": 11066
+    }
+  ],
+  "stdout_tail": "\n[stderr]\nTraceback (most recent call last):\n  File \"/home/runner/work/cloud-open-16/cloud-open-16/results/v52-30/job.py\", line 199, in <module>\n    SPEC = {\"domain\": \"scholar_gutendex\", \"category\": \"text\", \"base\": \"https://gutendex.com/books/?search={q}&page={p}\", \"kind\": \"json_path\", \"path\": \"results\", \"regex\": {\"id\": \"id\", \"title\": \"title\", \"summary\": \"summaries\", \"url\": \"formats\", \"author\": \"authors\"}, \"fields\": {}, \"queries\": [\"artificial intelligence\", \"machine learning\", \"open source\", \"climate change\", \"quantum computing\", \"biotechnology\", \"robotics\", \"cybersecurity\"], \"pages\": 2, \"cloud\": true, \"bot\": false, \"prefix\": \"\", \"opts\": {}, \"note\": \"\"}\n                                                                                                                                                                                                                                                                                                                                                                                                                                                                            ^^^^\nNameError: name 'true' is not defined. Did you mean: 'True'?\n",
+  "exit_code": 1
+}
