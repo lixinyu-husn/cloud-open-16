@@ -1,0 +1,51 @@
+name: Eternal Login K34 (T12/A)
+on:
+  schedule:
+    - cron: '33 */2 * * *'
+  workflow_dispatch:
+    inputs:
+      reason:
+        description: 'trigger reason'
+        required: false
+        default: 'eternal-k34'
+permissions:
+  contents: write
+  actions: write
+concurrency:
+  group: eternal-K34
+  cancel-in-progress: false
+jobs:
+  keeper:
+    runs-on: ubuntu-latest
+    timeout-minutes: 8
+    steps:
+      - uses: actions/checkout@v4
+      - name: Eternal keeper K34
+        env:
+          ETERNAL_PASS: ${{ secrets.CLOUD_PASS }}
+          ETERNAL_KEY_ID: K34
+          ETERNAL_OWNER_UID: e6cd3eea-d77b-4424-b508-0bf006b24474
+          ETERNAL_ENVELOPE: keys/K34-gen1.enc
+          ETERNAL_PEERS: K35,K36,K49,K50
+          ETERNAL_TRIAD: T12
+          ETERNAL_ROLE: A
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          python3 - <<'PY'
+          import os, json, hashlib, datetime
+          kid=os.environ['ETERNAL_KEY_ID']; env=os.environ['ETERNAL_ENVELOPE']
+          meta=json.load(open('keys/%s.meta.json'%kid,encoding='utf-8'))
+          state={'key_id':kid,'last_probe':datetime.datetime.now(datetime.timezone.utc).isoformat(),
+                 'triad':meta['triad_group'],'role':meta['triad_role'],'peers':meta['peers'],
+                 'credential_status':meta['credential_status'],
+                 'envelope_sha256':hashlib.sha256(open(env,'rb').read()).hexdigest() if os.path.isfile(env) else 'PENDING'}
+          open('state/%s.heartbeat.json'%kid,'w',encoding='utf-8').write(json.dumps(state,ensure_ascii=False,indent=1))
+          print('ETERNAL',kid,'triad',meta['triad_group'],'role',meta['triad_role'],'env_sha',state['envelope_sha256'][:12])
+          PY
+      - name: Commit heartbeat
+        run: |
+          git config user.name 'eternal-keeper'
+          git config user.email 'eternal@local'
+          git add state/ keys/ || true
+          git diff --cached --quiet || git commit -m 'eternal heartbeat K34'
+          git push || true
