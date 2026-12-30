@@ -245,7 +245,10 @@ def check_project(gh, proj, health):
         for rel in proj.get("heartbeat_files", []):
             obj, hcode = target.get_json(rel)
             if hcode not in (200, 404):
-                info.update(healthy=False, reason="api_unavailable:%s" % hcode)
+                if snap.get("healthy") is True and (age_sec(snap.get("at")) or 99999) <= 14400:
+                    info.update(healthy=True, reason="api_unavailable_snapshot_fallback", api_code=hcode)
+                else:
+                    info.update(healthy=False, reason="api_unavailable:%s" % hcode)
                 return info
             a = age_sec((obj or {}).get("at") or (obj or {}).get("now_utc"))
             if a is None or a > int(proj.get("max_age_sec", PROJECT_STALE_SEC)):

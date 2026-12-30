@@ -33,7 +33,7 @@ jobs:
           python-version: '3.12'
       - name: Guard all keepalive projects + triad siblings + cross-triangle repair
         env:
-          GUARDIAN_TOKEN: ${{ secrets.GUARDIAN_TOKEN }}
+          GUARDIAN_TOKEN: ${{ secrets.GITHUB_TOKEN }}
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
         run: python guardian_triad.py --basket B06 --role A --source cloud
 
