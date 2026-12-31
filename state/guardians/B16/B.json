@@ -6,7 +6,7 @@
  "repo": "lixinyu-husn/cloud-open-16",
  "status": "stage_degraded",
  "source": "cloud",
- "at": "2026-12-31T06:04:23+00:00",
+ "at": "2026-12-31T14:21:20+00:00",
  "runner_os": "ubuntu-24.04",
  "triangle_size": 3,
  "guardians_per_project": 60,
@@ -71,12 +71,10 @@
  ],
  "stage_health": {
   "checked": 37,
-  "healthy": 28,
+  "healthy": 30,
   "dead": [
-   "CLOUD:always-on-a",
    "CLOUD:always-on-b",
    "CLOUD:always-on-c",
-   "CLOUD:always-on-heal",
    "CLOUD:immortality-umbrella",
    "CLOUD:wish-video-24x7",
    "CLOUD:wish-video-immortal",
@@ -84,6 +82,7 @@
    "CLOUD:cloud-qq-login"
   ],
   "repaired": [
+   null,
    null
   ],
   "stage_kinds": [
@@ -102,8 +101,8 @@
    "name": "AI 24x7 Cloud Loop A",
    "kind": "cloud_workflow",
    "repo": "lixinyu-husn/ai-24x7-cloud-loop",
-   "healthy": false,
-   "reason": "last_run_failed:failure"
+   "healthy": true,
+   "reason": ""
   },
   {
    "id": "CLOUD:always-on-b",
@@ -126,8 +125,8 @@
    "name": "AI 24x7 Immortal Cloud Healer (15m)",
    "kind": "cloud_workflow",
    "repo": "lixinyu-husn/ai-24x7-cloud-loop",
-   "healthy": false,
-   "reason": "last_run_failed:failure"
+   "healthy": true,
+   "reason": ""
   },
   {
    "id": "CLOUD:endless-paint",
@@ -175,7 +174,7 @@
    "kind": "cloud_workflow",
    "repo": "lixinyu-husn/ai-24x7-cloud-loop",
    "healthy": true,
-   "reason": "in_flight:in_progress"
+   "reason": "in_flight:queued"
   },
   {
    "id": "CLOUD:omni-deep-armor",
@@ -409,13 +408,6 @@
   },
   {
    "type": "project",
-   "id": "CLOUD:always-on-a",
-   "result": "dispatch_failed",
-   "workflow": "always-on-a.yml",
-   "code": 403
-  },
-  {
-   "type": "project",
    "id": "CLOUD:always-on-b",
    "result": "dispatch_failed",
    "workflow": "always-on-b.yml",
@@ -426,13 +418,6 @@
    "id": "CLOUD:always-on-c",
    "result": "dispatch_failed",
    "workflow": "always-on-c.yml",
-   "code": 403
-  },
-  {
-   "type": "project",
-   "id": "CLOUD:always-on-heal",
-   "result": "dispatch_failed",
-   "workflow": "always-on-heal.yml",
    "code": 403
   },
   {
@@ -478,7 +463,8 @@
   {
    "type": "triad_sibling",
    "target": "C",
-   "result": "cooldown"
+   "result": "repaired",
+   "workflow_rebuilt": false
   },
   {
    "type": "triad_sibling",
