@@ -6,7 +6,7 @@
  "repo": "lixinyu-husn/cloud-open-16",
  "status": "stage_degraded",
  "source": "cloud",
- "at": "2026-12-30T18:35:10+00:00",
+ "at": "2026-12-31T00:04:15+00:00",
  "runner_os": "ubuntu-latest",
  "triangle_size": 3,
  "guardians_per_project": 60,
@@ -71,19 +71,17 @@
  ],
  "stage_health": {
   "checked": 37,
-  "healthy": 31,
+  "healthy": 30,
   "dead": [
+   "CLOUD:always-on-a",
+   "CLOUD:always-on-b",
    "CLOUD:omni-efficiency-swarm-1000",
-   "CLOUD:wb-remote-healer",
    "CLOUD:wish-video-24x7",
    "CLOUD:wish-video-immortal",
    "CROSS:wb-token-cloud-probe",
    "CLOUD:cloud-qq-login"
   ],
-  "repaired": [
-   null,
-   null
-  ],
+  "repaired": [],
   "stage_kinds": [
    "DISCOVER",
    "SCHEDULE",
@@ -100,16 +98,16 @@
    "name": "AI 24x7 Cloud Loop A",
    "kind": "cloud_workflow",
    "repo": "lixinyu-husn/ai-24x7-cloud-loop",
-   "healthy": true,
-   "reason": ""
+   "healthy": false,
+   "reason": "last_run_failed:failure"
   },
   {
    "id": "CLOUD:always-on-b",
    "name": "AI 24x7 Cloud Loop B",
    "kind": "cloud_workflow",
    "repo": "lixinyu-husn/ai-24x7-cloud-loop",
-   "healthy": true,
-   "reason": ""
+   "healthy": false,
+   "reason": "last_run_failed:failure"
   },
   {
    "id": "CLOUD:always-on-c",
@@ -260,8 +258,8 @@
    "name": "WB Remote Healer (10m, free-model, zero WB restart)",
    "kind": "cloud_workflow",
    "repo": "lixinyu-husn/ai-24x7-cloud-loop",
-   "healthy": false,
-   "reason": "last_run_failed:cancelled"
+   "healthy": true,
+   "reason": ""
   },
   {
    "id": "CLOUD:wb-triad-a",
@@ -407,16 +405,23 @@
   },
   {
    "type": "project",
-   "id": "CLOUD:omni-efficiency-swarm-1000",
+   "id": "CLOUD:always-on-a",
    "result": "dispatch_failed",
-   "workflow": "omni-efficiency-swarm-1000.yml",
+   "workflow": "always-on-a.yml",
    "code": 403
   },
   {
    "type": "project",
-   "id": "CLOUD:wb-remote-healer",
+   "id": "CLOUD:always-on-b",
    "result": "dispatch_failed",
-   "workflow": "wb-remote-healer.yml",
+   "workflow": "always-on-b.yml",
+   "code": 403
+  },
+  {
+   "type": "project",
+   "id": "CLOUD:omni-efficiency-swarm-1000",
+   "result": "dispatch_failed",
+   "workflow": "omni-efficiency-swarm-1000.yml",
    "code": 403
   },
   {
@@ -449,19 +454,12 @@
   {
    "type": "triad_sibling",
    "target": "B",
-   "result": "repaired",
-   "workflow_rebuilt": false
+   "result": "cooldown"
   },
   {
    "type": "triad_sibling",
    "target": "C",
-   "result": "repaired",
-   "workflow_rebuilt": false
-  },
-  {
-   "type": "triad_sibling",
-   "result": "dispatch_failed",
-   "code": 404
+   "result": "cooldown"
   },
   {
    "type": "cross_triangle",
